@@ -1,0 +1,333 @@
+// dataTable.scss
+
+.dataTable {
+  height: calc(100vh - 200px);
+  width: 100%;
+  background-color: #0f172a; /* BACKGROUND UTAMA GELAP */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .dataGrid {
+    img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-top: 10px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      height: 100%;
+      width: 100%;
+
+      .view,
+      .edit,
+      .delete {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: background-color 0.2s ease, transform 0.1s;
+
+        a {
+          display: flex;
+          align-items: center; /* PUSATKAN VERTIKAL di dalam Link */
+          justify-content: center; /* PUSATKAN HORIZONTAL di dalam Link */
+          height: 100%; /* Ambil tinggi penuh dari div parent (.view/.edit) */
+          width: 100%; /* Ambil lebar penuh dari div parent (.view/.edit) */
+        }
+
+        // Gaya untuk Ikon di dalam div
+        .MuiSvgIcon-root {
+          font-size: 1.3rem;
+        }
+
+        // Efek tekan (opsional)
+        &:active {
+          transform: scale(0.95);
+        }
+      }
+
+      .view {
+        color: #35f527;
+        &:hover {
+          background-color: #2ac11f;
+          color: white;
+        }
+      }
+
+      .edit {
+        color: #26c3fd; /* Teks gelap di latar terang */
+        &:hover {
+          background-color: #1b98c5;
+          color: white;
+        }
+      }
+
+      .delete {
+        color: #f62222;
+        &:hover {
+          background-color: #af1a1a;
+          color: white;
+        }
+      }
+    }
+
+    * {
+      &:focus,
+      &:focus-visible,
+      &:focus-within {
+        outline: none !important;
+      }
+    }
+
+    /* Scrollbar Virtual Scroller (Sembunyikan/Kustom) */
+    .MuiDataGrid-virtualScroller {
+      overflow-y: auto !important;
+      overflow-x: auto !important;
+
+      // Hide scrollbar untuk Chrome, Safari, Edge
+      &::-webkit-scrollbar {
+        width: 0px !important;
+        height: 0px !important;
+        display: none !important;
+      }
+
+      // Hide scrollbar untuk Firefox
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+
+    height: 100%;
+    width: 100%;
+    background-color: #0f172a; /* Warna Background DataGrid */
+    color: #e2e8f0; /* Warna Teks Umum */
+    border: 1px solid #1e293b !important;
+
+    // Force full width
+    .MuiDataGrid-main,
+    .MuiDataGrid-virtualScroller,
+    .MuiDataGrid-columnHeaders,
+    .MuiDataGrid-virtualScrollerContent {
+      min-width: 100% !important;
+    }
+
+    // ===== TOOLBAR (Search Area) =====
+    .MuiDataGrid-toolbarContainer {
+      background-color: #1e293b !important;
+      padding: 12px;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+
+      .MuiInputBase-root {
+        color: #e2e8f0 !important;
+        background-color: #0f172a !important;
+        border: 1px solid #334155;
+        border-radius: 4px;
+        padding: 4px 8px;
+
+        input {
+          color: #e2e8f0 !important;
+
+          &::placeholder {
+            color: #64748b !important;
+            opacity: 1;
+          }
+        }
+      }
+
+      .MuiSvgIcon-root {
+        color: #64748b !important;
+      }
+
+      .MuiButton-root {
+        color: #e2e8f0 !important;
+      }
+    }
+
+    // ===== COLUMN HEADERS =====
+    .MuiDataGrid-columnHeaders {
+      background-color: #1e293b !important;
+      border-bottom: 1px solid #1e293b !important;
+    }
+
+    .MuiDataGrid-columnHeader {
+      background-color: #1e293b !important;
+
+      .MuiDataGrid-columnHeaderTitle {
+        color: #cbd5e1 !important;
+        font-weight: 600;
+      }
+
+      .MuiSvgIcon-root {
+        color: #64748b !important;
+      }
+
+      .MuiIconButton-root {
+        color: #64748b !important;
+
+        &:hover {
+          background-color: #334155;
+        }
+      }
+    }
+
+    // ===== ROWS =====
+    .MuiDataGrid-row {
+      background-color: #0f172a !important;
+      border-bottom: 1px solid #1e293b;
+
+      &:hover {
+        background-color: #1e293b !important;
+      }
+
+      &.Mui-selected {
+        background-color: #1e40af !important; /* Warna terpilih biru */
+
+        &:hover {
+          background-color: #1e3a8a !important;
+        }
+      }
+    }
+
+    // ===== CELLS =====
+    .MuiDataGrid-cell {
+      color: #cbd5e1 !important;
+      border-bottom: 1px solid #1e293b !important;
+      border-right: none !important;
+
+      &:focus,
+      &:focus-within {
+        outline: 1px solid #3b82f6;
+      }
+
+      /* PAKSA IKON STATUS (BOOLEAN TYPE) MENJADI WARNA PUTIH */
+      &[data-field="status"] {
+        .MuiSvgIcon-root {
+          color: #e2e8f0 !important; /* Warna ikon sama dengan warna teks (putih/terang) */
+        }
+      }
+    }
+
+    .MuiDataGrid-cellEmpty {
+      background-color: #0f172a !important;
+    }
+
+    // ===== CHECKBOX =====
+    .MuiCheckbox-root {
+      color: #475569 !important;
+
+      &.Mui-checked {
+        color: #3b82f6 !important;
+      }
+
+      &:hover {
+        background-color: #1e293b;
+      }
+    }
+
+    // ===== FOOTER =====
+    .MuiDataGrid-footerContainer {
+      background-color: #1e293b !important;
+      border-top: 1px solid #1e293b;
+      color: #cbd5e1;
+      min-height: 52px;
+    }
+
+    .MuiTablePagination-root {
+      color: #cbd5e1 !important;
+    }
+
+    .MuiTablePagination-selectLabel,
+    .MuiTablePagination-displayedRows {
+      color: #cbd5e1 !important;
+      margin: 0;
+    }
+
+    .MuiTablePagination-select {
+      color: #cbd5e1 !important;
+    }
+
+    .MuiTablePagination-actions .MuiIconButton-root {
+      color: #64748b !important;
+
+      &:hover {
+        background-color: #334155;
+      }
+
+      &.Mui-disabled {
+        color: #334155 !important;
+      }
+    }
+
+    // ===== SELECT DROPDOWN =====
+    .MuiSelect-icon {
+      color: #64748b !important;
+    }
+
+    // ===== ALL BORDERS =====
+    .MuiDataGrid-withBorderColor {
+      border-color: #1e293b !important;
+    }
+
+    // ===== SCROLLBAR KUSTOM =====
+    .MuiDataGrid-virtualScroller {
+      &::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: #0f172a;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 5px;
+
+        &:hover {
+          background: #475569;
+        }
+      }
+    }
+
+    // ===== COLUMN SEPARATOR =====
+    .MuiDataGrid-columnSeparator {
+      color: #1e293b !important;
+    }
+
+    .status-badge {
+      min-width: 80px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+      white-space: nowrap;
+
+      &.active {
+        background-color: #21e310;
+      }
+
+      &.inactive {
+        background-color: #fa1414;
+      }
+    }
+    .MuiDataGrid-cell[data-field="verified"] {
+      display: flex !important;
+      align-items: center !important; /* Pusatkan Vertikal */
+      justify-content: center !important; /* Pusatkan Horizontal */
+      padding: 0 !important; /* Hapus padding bawaan DataGrid */
+    }
+  }
+}

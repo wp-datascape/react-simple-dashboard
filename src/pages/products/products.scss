@@ -1,0 +1,24 @@
+.products {
+  .info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .addProduct {
+    width: 90px;
+    height: 30px;
+    padding: 0px; // Padding 0px sudah benar untuk menjaga lebar 80px tetap
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: #006eff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    &:hover {
+      background-color: #035cd1;
+    }
+  }
+}
